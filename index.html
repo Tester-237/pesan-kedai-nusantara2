@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kedai Nusantara — Pesan</title>
+<!--
+  ====== CARA PAKAI FILE INI UNTUK TOKO BARU ======
+  1. Isi TOKO_ID dan TOKO_NAMA di bawah (unik per toko, harus SAMA PERSIS
+     dengan kode toko yang dimasukkan di aplikasi penerima Android-nya).
+  2. Isi firebaseConfig dengan config project Firebase kamu (Project
+     Settings > General > Your apps > Web app, di Firebase Console).
+  3. Upload file ini ke Firebase Hosting (lihat README.md di project
+     aplikasi Android untuk langkah lengkapnya).
+-->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAwQGZNvyIBaocHNiyV3MgsTBf7I1t8HlY",
+    authDomain: "umkm-b7684.firebaseapp.com",
+    projectId: "umkm-b7684",
+    storageBucket: "umkm-b7684.firebasestorage.app",
+    messagingSenderId: "935786954216",
+    appId: "1:935786954216:web:e29fc44d04302fa79eb85d",
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.TOKO_ID = "kedai-nusantara"; // ganti unik per toko
+  window.TOKO_NAMA = "Kedai Nusantara";
+
+  window.kirimPesananKeFirestore = async (payload) => {
